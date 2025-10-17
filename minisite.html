@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Portal de Jogos Online 🎮</title>
+  <style>
+    /* Layout principal */
+    .container {
+      display: grid;
+      grid-template-areas:
+        "header header"
+        "menu content"
+        "footer footer";
+      grid-template-columns: 1fr 3fr;
+      gap: 5px;
+      background-color: #2196F3;
+      padding: 5px;
+    }
+    .container > div {
+      background-color: rgba(255, 255, 255, 0.9);
+      padding: 10px;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+    .header { grid-area: header; text-align: center; }
+    .menu { grid-area: menu; background-color: #4CAF50; }
+    .content { grid-area: content; }
+    .footer { grid-area: footer; background-color: #333; color: white; text-align: center; }
+
+    .menu a {
+      color: white;
+      text-decoration: none;
+      display: block;
+      padding: 10px;
+      border-radius: 4px;
+      transition: 0.3s;
+    }
+    .menu a:hover {
+      background-color: #45a049;
+    }
+
+    /* Responsivo */
+    @media (max-width: 700px) {
+      .container {
+        grid-template-areas:
+          "header"
+          "menu"
+          "content"
+          "footer";
+        grid-template-columns: 1fr;
+      }
+      .menu { display: none; }
+      .menu.active { display: block; }
+      .toggle-menu {
+        background-color: #4CAF50;
+        color: white;
+        text-align: center;
+        padding: 10px;
+        border-radius: 5px;
+        cursor: pointer;
+        margin-bottom: 5px;
+      }
+    }
+
+    /* Estilo das seções */
+    h3 {
+      margin-top: 20px;
+      color: #1976D2;
+      border-bottom: 2px solid #1976D2;
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+    .games-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      gap: 15px;
+      margin-top: 10px;
+    }
+    .game {
+      width: 200px;
+      text-align: center;
+    }
+    .game img {
+      width: 100%;
+      border-radius: 10px;
+      transition: transform 0.3s;
+    }
+    .game img:hover {
+      transform: scale(1.05);
+    }
+    .game a {
+      text-decoration: none;
+      font-weight: bold;
+      color: #1976D2;
+      display: block;
+      margin-top: 6px;
+    }
+    .game a:hover {
+      color: #0D47A1;
+    }
+
+    /* Frases motivacionais */
+    .quotes-section {
+      background-color: #f1f1f1;
+      padding: 10px;
+      border-radius: 5px;
+      margin-top: 30px;
+    }
+    .quotes-section p {
+      font-style: italic;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎮 Portal Interativo de Jogos</h1>
+  <p>Escolha um jogo e divirta-se direto no navegador!</p>
+
+  <div class="toggle-menu" onclick="toggleMenu()">☰ Menu</div>
+
+  <div class="container">
+    <div class="header"><h2>Bem-vindo(a) ao Mundo dos Jogos!</h2></div>
+
+    <div class="menu">
+      <a href="#corrida">🚗 Corrida</a>
+      <a href="#acao">🔫 Ação</a>
+      <a href="#quebra">🧩 Quebra-cabeça</a>
+      <a href="#esporte">⚽ Esportes</a>
+      <a href="#frases">💬 Frases</a>
+    </div>
+
+    <div class="content">
+
+      <!-- CATEGORIA: CORRIDA -->
+      <div id="corrida">
+        <h3>🚗 Jogos de Corrida</h3>
+        <div class="games-grid">
+          <div class="game">
+            <a href="https://www.crazygames.com/game/moto-x3m" target="_blank">
+              <img src="https://images.crazygames.com/games/moto-x3m/cover-1642089934080.png" alt="Moto X3M">
+            </a>
+            <a href="https://www.crazygames.com/game/moto-x3m" target="_blank">Moto X3M</a>
+          </div>
+          <div class="game">
+            <a href="https://www.crazygames.com/game/highway-rider-extreme" target="_blank">
+              <img src="https://images.crazygames.com/games/highway-rider-extreme/cover-1657715138043.png" alt="Highway Rider Extreme">
+            </a>
+            <a href="https://www.crazygames.com/game/highway-rider-extreme" target="_blank">Highway Rider</a>
+          </div>
+          <div class="game">
+            <a href="https://www.crazygames.com/game/drift-hunters" target="_blank">
+              <img src="https://images.crazygames.com/games/drift-hunters/cover-1657804463579.png" alt="Drift Hunters">
+            </a>
+            <a href="https://www.crazygames.com/game/drift-hunters" target="_blank">Drift Hunters</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- CATEGORIA: AÇÃO -->
+      <div id="acao">
+        <h3>🔫 Jogos de Ação e Tiro</h3>
+        <div class="games-grid">
+          <div class="game">
+            <a href="https://www.crazygames.com/game/1v1-battle" target="_blank">
+              <img src="https://images.crazygames.com/games/1v1-battle/cover-1671208280273.png" alt="1v1 Battle">
+            </a>
+            <a href="https://www.crazygames.com/game/1v1-battle" target="_blank">1v1 Battle</a>
+          </div>
+          <div class="game">
+            <a href="https://www.crazygames.com/game/combat-reloaded-2" target="_blank">
+              <img src="https://images.crazygames.com/games/combat-reloaded-2/cover-1657709189860.png" alt="Combat Reloaded 2">
+            </a>
+            <a href="https://www.crazygames.com/game/combat-reloaded-2" target="_blank">Combat Reloaded 2</a>
+          </div>
+          <div class="game">
+            <a href="https://www.crazygames.com/game/venge-io" target="_blank">
+              <img src="https://images.crazygames.com/games/venge-io/cover-1657715687291.png" alt="Venge.io">
+            </a>
+            <a href="https://www.crazygames.com/game/venge-io" target="_blank">Venge.io</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- CATEGORIA: QUEBRA-CABEÇA -->
+      <div id="quebra">
+        <h3>🧩 Jogos de Quebra-Cabeça</h3>
+        <div class="games-grid">
+          <div class="game">
+            <a href="https://www.crazygames.com/game/2048" target="_blank">
+              <img src="https://images.crazygames.com/games/2048/cover-1657715476858.png" alt="2048">
+            </a>
+            <a href="https://www.crazygames.com/game/2048" target="_blank">2048</a>
+          </div>
+          <div class="game">
+            <a href="https://www.crazygames.com/game/cut-the-rope" target="_blank">
+              <img src="https://images.crazygames.com/games/cut-the-rope/cover-1657714269283.png" alt="Cut the Rope">
+            </a>
+            <a href="https://www.crazygames.com/game/cut-the-rope" target="_blank">Cut the Rope</a>
+          </div>
+          <div class="game">
+            <a href="https://www.crazygames.com/game/merge-fruits" target="_blank">
+              <img src="https://images.crazygames.com/games/merge-fruits/cover-1657715782280.png" alt="Merge Fruits">
+            </a>
+            <a href="https://www.crazygames.com/game/merge-fruits" target="_blank">Merge Fruits</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- CATEGORIA: ESPORTES -->
+      <div id="esporte">
+        <h3>⚽ Jogos de Esportes</h3>
+        <div class="games-grid">
+          <div class="game">
+            <a href="https://www.crazygames.com/game/penalty-shooters-2" target="_blank">
+              <img src="https://images.crazygames.com/games/penalty-shooters-2/cover-1657714987474.png" alt="Penalty Shooters 2">
+            </a>
+            <a href="https://www.crazygames.com/game/penalty-shooters-2" target="_blank">Penalty Shooters 2</a>
+          </div>
+          <div class="game">
+            <a href="https://www.crazygames.com/game/basketball-stars" target="_blank">
+              <img src="https://images.crazygames.com/games/basketball-stars/cover-1657701579983.png" alt="Basketball Stars">
+            </a>
+            <a href="https://www.crazygames.com/game/basketball-stars" target="_blank">Basketball Stars</a>
+          </div>
+          <div class="game">
+            <a href="https://www.crazygames.com/game/soccer-skills-euro-cup" target="_blank">
+              <img src="https://images.crazygames.com/games/soccer-skills-euro-cup/cover-1657715607311.png" alt="Soccer Skills Euro Cup">
+            </a>
+            <a href="https://www.crazygames.com/game/soccer-skills-euro-cup" target="_blank">Soccer Skills Cup</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- FRASES MOTIVACIONAIS -->
+      <div id="frases" class="quotes-section">
+        <h3>💬 Frases Motivacionais</h3>
+        <p>"A persistência é o caminho do êxito." – Charles Chaplin</p>
+        <p>"Você é o único que pode limitar o seu próprio sucesso."</p>
+        <p>"Grandes coisas nunca vêm de zonas de conforto."</p>
+        <p>"O segredo do progresso é começar!"</p>
+      </div>
+    </div>
+
+    <div class="footer">
+      <h4>Desenvolvido por Kennedy 🎮 | 2025</h4>
+    </div>
+  </div>
+
+  <script>
+    function toggleMenu() {
+      document.querySelector('.menu').classList.toggle('active');
+    }
+  </script>
+
+</body>
+</html>
